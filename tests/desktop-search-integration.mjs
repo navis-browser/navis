@@ -42,7 +42,7 @@ function extensionHarness() {
     readDefaultSearchProvider: () => "custom",
     DesktopExtensionTabs: {
       updateTab: (tab, data) => navigation.push({ kind: "update", tab, url: data.url }),
-      createTab: (window, url, active, principal) => navigation.push({ kind: "create", window, url, active, principal }),
+      createTab: (window, url, active, principal, options) => navigation.push({ kind: "create", window, url, active, principal, options }),
       on: (name, listener) => listeners.set(name, listener),
       off: (name, listener) => { if (listeners.get(name) === listener) listeners.delete(name); },
       activeTabForWindow: window => [...tabs.values()].find(tab => tab.window === window),
@@ -89,6 +89,7 @@ await extension.api.search({ query: "named", engine: "Personal search" });
 assert.equal(extension.submissions.at(-1).providerId, "custom");
 assert.equal(extension.navigation.at(-1).kind, "create");
 assert.equal(extension.navigation.at(-1).principal, extension.principal);
+assert.equal(extension.navigation.at(-1).options?.afterCurrent, true);
 await extension.api.search({ query: "by ID", engine: "google", tabId: 1 });
 assert.equal(extension.submissions.at(-1).providerId, "google");
 // Target Session privacy must win over the currently selected tab's privacy.
@@ -103,6 +104,10 @@ assert.equal(extension.submissions.at(-1).privateMode, true);
 await extension.api.search({ query: "private new tab" });
 assert.equal(extension.submissions.at(-1).privateMode, true);
 assert.equal(extension.navigation.at(-1).window, extension.tabs.get(2).window);
+await extension.api.query({ text: "private new tab query", disposition: "NEW_TAB" });
+assert.equal(extension.navigation.at(-1).options?.afterCurrent, true);
+assert.equal(extension.navigation.at(-1).window, extension.tabs.get(2).window);
+assert.equal(extension.navigation.at(-1).principal, extension.principal);
 await extension.api.search({ query: "private new window", disposition: "NEW_WINDOW" });
 assert.equal(extension.submissions.at(-1).privateMode, true);
 assert.match(extension.windows.at(-1).features, /,private(?:,|$)/);

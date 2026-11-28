@@ -13,13 +13,13 @@
     "runtime": {
       "slug": "navis-browser/runtime",
       "path": "../runtime",
-      "revision": "267896232fe2e1669960b5037a6488ab679d0336",
+      "revision": "0c5c827ebc93917773ce763890842f7f07177d66",
       "baseline_revision": "5d6b7b32aa54cc747f06006c441895ebb88f0367"
     },
     "platform": {
       "slug": "navis-browser/platform",
       "path": "../platform",
-      "revision": "70185b77d346a223da5fe7f9f4daba7531a1e999",
+      "revision": "1f9d546f9a6bc6ea01e3de8fdd1176909295bd7b",
       "baseline_revision": "877efbece551dbb3c047def1ee82b8401fcf7437"
     }
   },
