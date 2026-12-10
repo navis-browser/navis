@@ -446,7 +446,8 @@
       "classification": "style-engine-core",
       "state": "required",
       "patterns": [
-        "^servo(?:/|$)"
+        "^servo(?:/|$)",
+        "^third_party/rust/cssparser/src/[^/]+\\.rs$"
       ]
     },
     {

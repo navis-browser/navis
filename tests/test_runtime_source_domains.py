@@ -140,6 +140,19 @@ class RuntimeSourceDomainTests(unittest.TestCase):
         report = AUDITOR.audit_lens(dict.fromkeys(backend + unretained), domains, forbidden)
         self.assertEqual(report["unclassified"], sorted(unretained))
 
+    def test_style_engine_owns_vendored_cssparser_sources_only(self) -> None:
+        path = WORKSPACE / "config/runtime-source-domains.json"
+        domains, forbidden = AUDITOR.compile_manifest(json.loads(path.read_text()))
+        retained = "third_party/rust/cssparser/src/tokenizer.rs"
+        other = ["third_party/rust/cssparser-macros/src/lib.rs",
+                 "third_party/rust/cssparser/build.rs",
+                 "third_party/rust/cssparser/tests/parser.rs"]
+        report = AUDITOR.audit_lens(dict.fromkeys([retained, *other]), domains,
+                                    forbidden, {"servo-style-engine"})
+        self.assertEqual(report["explained_entries"]["servo-style-engine"], [retained])
+        self.assertEqual(report["unclassified"], sorted(other))
+        self.assertEqual(report["forbidden"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
