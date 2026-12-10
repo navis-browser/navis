@@ -1,6 +1,6 @@
 {
   "schema": "navis-repository-set-v1",
-  "product_version": "0.3.1",
+  "product_version": "0.3.2",
   "organization": "navis-browser",
   "checkout_layout": "sibling-directories",
   "release_baseline": "v0.1.0",
@@ -19,7 +19,7 @@
     "platform": {
       "slug": "navis-browser/platform",
       "path": "../platform",
-      "revision": "a29d15872e14633043f28c13ff852244bdbd1da4",
+      "revision": "2687162a74e541dd07faa280f5edc11102ac9973",
       "baseline_revision": "877efbece551dbb3c047def1ee82b8401fcf7437"
     }
   },
