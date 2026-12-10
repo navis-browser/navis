@@ -53,7 +53,7 @@ Navis must not read an extension popup's DOM, simulate clicks in it or create a 
 The baseline includes Gecko's ordinary WebExtensions lifecycle and the APIs needed by content-focused desktop extensions:
 
 - Manifest V2 persistent/event backgrounds and the pinned ESR's supported Manifest V3 background model;
-- `runtime`, `i18n`, `storage.local`, `storage.session`, `storage.managed`, `permissions`, `alarms`, `idle`, `clipboard`, `cookies`, `dns`, `downloads`, `notifications` and `management` inventory;
+- `runtime`, `i18n`, `storage.local`, `storage.session`, `storage.managed`, `permissions`, `alarms`, `idle`, `clipboard`, `cookies`, `dns`, `publicSuffix` (local domain classification), `downloads`, `notifications` and `management` inventory;
 - content scripts, `scripting`, `webNavigation`, `webRequest`, blocking web request and `declarativeNetRequest`;
 - Navis-backed `tabs`, `windows`, `action`/`browserAction`, `pageAction`, `commands`, `contextMenus`/`menus`, `omnibox`, `find`, `history`, `bookmarks`, `sessions`, `topSites`, `browsingData`, `search` and options pages;
 - bounded browser/privacy/proxy settings where Navis has an equivalent product setting and can restore ownership when an extension is disabled or removed;

@@ -94,7 +94,7 @@ ANDROID_VERSION_CODE_BASE = 100_000_000
 UBLOCK_PREFIX = "assets/web_extensions/ublock-origin/"
 UBLOCK_PACKAGE = "../platform/gecko-chrome/builtin/ublock-origin/uBlock0@raymondhill.net.xpi"
 EXPECTED_UBLOCK_SHA256 = (
-    "175756d74468c9ba45863f7fc333d3be670f82d5b066314e915814dd547d1652"
+    "5ffd52b863d5a02a639423e90252f7a7f8866c5599e360970f4d1f69dfc4b74a"
 )
 # Gecko's generated JNI registration table stores this descriptor verbatim in
 # libxul.  Pinning the product seam here prevents Gradle from packaging freshly
