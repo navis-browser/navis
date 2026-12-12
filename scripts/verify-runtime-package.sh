@@ -188,6 +188,7 @@ required_omni=(
   modules/DesktopCleanLinks.sys.mjs
   modules/DesktopFaviconChild.sys.mjs
   modules/DesktopFaviconParent.sys.mjs
+  modules/DesktopFirstPaintChild.sys.mjs
   modules/DesktopEngine.sys.mjs
   modules/DesktopDevTools.sys.mjs
   modules/WebAuthnRelatedOriginFetcher.sys.mjs
