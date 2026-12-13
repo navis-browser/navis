@@ -19,7 +19,7 @@
     "platform": {
       "slug": "navis-browser/platform",
       "path": "../platform",
-      "revision": "7fdaa39600b3f157a5bc1d6fd9dfa0540b9604e6",
+      "revision": "e4e7dada8a1a400857fedd010c97c534a31772d3",
       "baseline_revision": "877efbece551dbb3c047def1ee82b8401fcf7437"
     }
   },
