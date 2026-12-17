@@ -13,7 +13,7 @@
     "runtime": {
       "slug": "navis-browser/runtime",
       "path": "../runtime",
-      "revision": "61d86b445f09443ffdd2205057bc1b1510e6758d",
+      "revision": "a6d6601ef9f6a36d6e0129f0d976f47ec1df905b",
       "baseline_revision": "5d6b7b32aa54cc747f06006c441895ebb88f0367"
     },
     "platform": {
